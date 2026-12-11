@@ -1,27 +1,42 @@
 <main class="shell">
   <header>
-    <h1>Airline Passenger Satisfaction Predictor</h1>
-    <p>Teaching prototype • HistGradientBoosting model</p>
+    <h1>Airline Passenger Satisfaction</h1>
+    <p class="sub">Predict satisfaction, then see <strong>which service changes would turn a
+      dissatisfied passenger into a satisfied one</strong>.</p>
   </header>
 
   @if (deployedStatic) {
-    <aside class="notice">Static GitHub Pages demonstration only.
-      Predictions require Flask and Angular running locally.</aside>
+    <aside class="notice">Static GitHub Pages demo: predictions need Flask + Angular
+      running locally. Dataset-wide insights below still work.</aside>
   }
 
-  <form (ngSubmit)="submit()">
-    <h2>Model input features ({{fields.length}})</h2>
+  <form (ngSubmit)="submit()" class="card">
+    <div class="form-head">
+      <h2>Passenger</h2>
+      <div class="samples">
+        <span>Try a sample:</span>
+        @for (sample of samples; track sample.label; let i = $index) {
+          <button type="button" class="chip" (click)="loadSample(i)">{{sample.label}}</button>
+        }
+        <button type="button" class="chip ghost" (click)="reset()">Clear</button>
+      </div>
+    </div>
+
     <div class="grid">
-      @for (field of fields; track field.name) {
+      @for (field of profileFields; track field.name) {
         <label>{{field.label}}
           @if (field.kind === 'number') {
             <input type="number" step="any" [name]="field.name"
                    [min]="field.min ?? null" [max]="field.max ?? null"
-                   [(ngModel)]="values[field.name]" [required]="field.required" />
+                   [(ngModel)]="values[field.name]" [required]="field.required"
+                   (input)="field.name === 'Age' ? validateAge() : null" />
+            @if (field.name === 'Age' && ageError()) {
+              <span class="field-error" role="alert">{{ageError()}}</span>
+            }
           } @else {
             <select [name]="field.name" [(ngModel)]="values[field.name]"
                     [required]="field.required">
-              <option [ngValue]="null">Select a value</option>
+              <option [ngValue]="null">Select…</option>
               @for (option of field.options ?? []; track option) {
                 <option [ngValue]="option">{{option}}</option>
               }
@@ -30,21 +45,150 @@
         </label>
       }
     </div>
-    <button type="submit" [disabled]="loading() || deployedStatic">
-      {{loading() ? 'Predicting…' : 'Run local prediction'}}
+
+    <h3 class="section-title">Service ratings <span class="hint">0 = not used · 1 = poor · 5 = excellent</span></h3>
+    <div class="ratings">
+      @for (field of ratingFields; track field.name) {
+        <div class="rating-row">
+          <span class="rating-name">{{field.label}}</span>
+          <div class="stepper" role="radiogroup" [attr.aria-label]="field.label">
+            @for (step of ratingSteps; track step) {
+              <button type="button" role="radio"
+                      [attr.aria-checked]="values[field.name] === step"
+                      [class.on]="values[field.name] === step"
+                      (click)="setRating(field, step)">{{step}}</button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <button type="submit" class="primary" [disabled]="loading() || deployedStatic">
+      {{loading() ? 'Predicting…' : 'Predict satisfaction'}}
     </button>
+    @if (error()) { <p class="error" role="alert">{{error()}}</p> }
   </form>
 
-  @if (error()) { <p class="error" role="alert">{{error()}}</p> }
-
   @if (result(); as r) {
-    <section class="result">
-      <h2>Prediction result</h2>
-      <p><strong>{{r.label ?? r.prediction}}</strong></p>
-      @if (r.probabilities) {
-        <p>Class probabilities: {{r.probabilities.join(', ')}}</p>
+    <section id="result" class="card result" [class.good]="isSatisfied()" [class.bad]="!isSatisfied()">
+      <div class="verdict">
+        <span class="badge">{{isSatisfied() ? '✓ Satisfied' : '✕ Neutral or dissatisfied'}}</span>
+        <div class="prob">
+          <div class="prob-labels">
+            <span>Probability of being satisfied</span>
+            <strong>{{satisfiedPct() | percent:'1.0-1'}}</strong>
+          </div>
+          <div class="prob-track"><div class="prob-fill" [style.width]="barWidth(satisfiedPct())"></div>
+            <div class="threshold" title="Decision threshold 50%"></div></div>
+        </div>
+      </div>
+
+      @if (r.counterfactual; as cf) {
+        <div class="block">
+          <h3>How to turn this passenger satisfied</h3>
+          @switch (cf.status) {
+            @case ('found') {
+              <p class="muted">Smallest single change that flips the model's prediction (best first):</p>
+              <ol class="fixes">
+                @for (c of cf.changes; track c.feature; let first = $first) {
+                  <li [class.best]="first">
+                    <span class="fix-name">{{c.feature}}</span>
+                    <span class="fix-move">{{c.from_label}} → <strong>{{c.to_label}}</strong></span>
+                    <span class="fix-p">satisfaction {{satisfiedPct() | percent:'1.0-0'}} → <strong>{{c.satisfied_probability | percent:'1.0-0'}}</strong></span>
+                  </li>
+                }
+              </ol>
+            }
+            @case ('found_combination') {
+              <p class="muted">No single change is enough. The cheapest combination of two changes:</p>
+              <ol class="fixes">
+                @for (c of cf.changes; track c.feature) {
+                  <li class="best">
+                    <span class="fix-name">{{c.feature}}</span>
+                    <span class="fix-move">{{c.from_label}} → <strong>{{c.to_label}}</strong></span>
+                  </li>
+                }
+              </ol>
+              <p>Together: satisfaction {{satisfiedPct() | percent:'1.0-0'}} →
+                <strong>{{cf.changes[0].satisfied_probability | percent:'1.0-0'}}</strong></p>
+            }
+            @case ('already_satisfied') {
+              <p>Already predicted satisfied. The chart below shows which services would raise the probability further.</p>
+            }
+            @default {
+              <p>No change to one or two services flips this prediction.</p>
+            }
+          }
+        </div>
       }
-      <p>{{r.disclaimer}}</p>
+
+      @if (r.feature_impact?.length) {
+        <div class="block">
+          <h3>Feature impact for this passenger</h3>
+          <p class="muted">Change in satisfaction probability if each service is raised to its best value
+            (delays cut to zero). Bars marked <span class="flip-tag">flips</span> change the prediction on their own.</p>
+          <div class="bars">
+            @for (f of r.feature_impact; track f.feature) {
+              <div class="bar-row" [title]="f.feature + ': ' + f.from_label + ' → ' + f.to_label">
+                <span class="bar-label">{{f.feature}} <small>{{f.from_label}} → {{f.to_label}}</small></span>
+                <div class="bar-track"><div class="bar-fill" [style.width]="barWidth(f.uplift)"></div></div>
+                <span class="bar-value">{{f.uplift >= 0 ? '+' : ''}}{{f.uplift * 100 | number:'1.0-0'}} pts
+                  @if (f.flips) { <span class="flip-tag">flips</span> }</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+      <p class="caveat">{{r.disclaimer}} These are model what-ifs, not proof that a change causes satisfaction.</p>
     </section>
   }
+
+  <section class="card">
+    <h2>What turns dissatisfied passengers satisfied?</h2>
+    @if (insights(); as ins) {
+      <p class="muted">For all {{ins.predicted_dissatisfied | number}} passengers in the held-out test set
+        that the model predicts dissatisfied (model accuracy {{ins.model.accuracy | percent:'1.1-1'}}),
+        we tested every single-service improvement. Bars show the share of passengers that one change flips to satisfied.</p>
+      <div class="tabs" role="tablist">
+        @for (g of ins.groups; track g.group) {
+          <button type="button" role="tab" [attr.aria-selected]="g.group === selectedGroup()"
+                  [class.on]="g.group === selectedGroup()" (click)="selectedGroup.set(g.group)">
+            {{g.group}}</button>
+        }
+      </div>
+      @if (activeGroup(); as g) {
+        <div class="stats">
+          <div><strong>{{g.dissatisfied | number}}</strong><span>predicted dissatisfied</span></div>
+          <div><strong>{{g.fixable_single_change | percent:'1.0-0'}}</strong><span>fixable by one change</span></div>
+          <div><strong>{{g.features[0].feature}}</strong><span>highest-impact lever</span></div>
+        </div>
+        <div class="bars">
+          @for (f of g.features; track f.feature) {
+            <div class="bar-row" [title]="f.feature + ': flips ' + (f.flip_rate * 100 | number:'1.0-1') + '% · cheapest fix for ' + (f.best_fix_share * 100 | number:'1.0-1') + '%'">
+              <span class="bar-label">{{f.feature}}
+                @if (f.median_increase !== null) { <small>typically +{{f.median_increase | number:'1.0-1'}}</small> }</span>
+              <div class="bar-track"><div class="bar-fill" [style.width]="barWidth(f.flip_rate, maxGroupRate())"></div></div>
+              <span class="bar-value">{{f.flip_rate | percent:'1.0-0'}}</span>
+            </div>
+          }
+        </div>
+        <details>
+          <summary>Table view</summary>
+          <table>
+            <thead><tr><th>Lever</th><th>Flips</th><th>Cheapest fix for</th><th>Avg. uplift</th><th>Median increase</th></tr></thead>
+            <tbody>
+              @for (f of g.features; track f.feature) {
+                <tr><td>{{f.feature}}</td><td>{{f.flip_rate | percent:'1.1-1'}}</td>
+                  <td>{{f.best_fix_share | percent:'1.1-1'}}</td>
+                  <td>{{f.avg_uplift * 100 | number:'1.1-1'}} pts</td>
+                  <td>{{f.median_increase ?? '–'}}</td></tr>
+              }
+            </tbody>
+          </table>
+        </details>
+      }
+    } @else {
+      <p class="muted">Insights unavailable. Run <code>python backend/build_insights.py</code>.</p>
+    }
+  </section>
 </main>

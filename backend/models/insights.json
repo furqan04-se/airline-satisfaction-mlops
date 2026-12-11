@@ -1,0 +1,571 @@
+{
+  "generated": "2026-12-09",
+  "model": {
+    "accuracy": 0.9638612193830903,
+    "f1": 0.9579153824600728,
+    "test_passengers": 20781
+  },
+  "predicted_dissatisfied": 12004,
+  "groups": [
+    {
+      "group": "All passengers",
+      "dissatisfied": 12004,
+      "fixable_single_change": 0.9977507497500833,
+      "features": [
+        {
+          "feature": "Inflight wifi service",
+          "flip_rate": 0.9832555814728424,
+          "best_fix_share": 0.8246417860713096,
+          "avg_uplift": 0.9062684032193883,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Online boarding",
+          "flip_rate": 0.24308563812062645,
+          "best_fix_share": 0.07630789736754415,
+          "avg_uplift": 0.2263469073718205,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Checkin service",
+          "flip_rate": 0.1927690769743419,
+          "best_fix_share": 0.0362379206931023,
+          "avg_uplift": 0.1911054701344447,
+          "median_increase": 3.0
+        },
+        {
+          "feature": "Baggage handling",
+          "flip_rate": 0.1817727424191936,
+          "best_fix_share": 0.029740086637787405,
+          "avg_uplift": 0.1853454814059758,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Inflight service",
+          "flip_rate": 0.1531989336887704,
+          "best_fix_share": 0.014161946017994002,
+          "avg_uplift": 0.1568520693919309,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Seat comfort",
+          "flip_rate": 0.1435354881706098,
+          "best_fix_share": 0.009246917694101965,
+          "avg_uplift": 0.14572277494301877,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Cleanliness",
+          "flip_rate": 0.12437520826391203,
+          "best_fix_share": 0.0054148617127624124,
+          "avg_uplift": 0.1254093767713446,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "On-board service",
+          "flip_rate": 0.04765078307230923,
+          "best_fix_share": 0.0008330556481172943,
+          "avg_uplift": 0.0558241085942978,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Inflight entertainment",
+          "flip_rate": 0.0099133622125958,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.016361689954142403,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Leg room service",
+          "flip_rate": 0.009830056647784071,
+          "best_fix_share": 0.00024991669443518826,
+          "avg_uplift": 0.011796437225144599,
+          "median_increase": 1.0
+        },
+        {
+          "feature": "Gate location",
+          "flip_rate": 0.008497167610796401,
+          "best_fix_share": 0.0,
+          "avg_uplift": -0.0019320410551897623,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Flight delays",
+          "flip_rate": 0.008247250916361214,
+          "best_fix_share": 0.0006664445184938354,
+          "avg_uplift": 0.016702314562452053,
+          "median_increase": 1.0
+        },
+        {
+          "feature": "Departure/Arrival time convenient",
+          "flip_rate": 0.0030823058980339888,
+          "best_fix_share": 0.00016661112962345885,
+          "avg_uplift": -0.0009558487498431496,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Ease of Online booking",
+          "flip_rate": 0.002999000333222259,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.003654706163658439,
+          "median_increase": 1.0
+        },
+        {
+          "feature": "Food and drink",
+          "flip_rate": 0.0013328890369876708,
+          "best_fix_share": 8.330556481172943e-05,
+          "avg_uplift": 0.0008460738148760233,
+          "median_increase": 1.0
+        }
+      ]
+    },
+    {
+      "group": "Business travel \u00b7 Loyal Customer",
+      "dissatisfied": 3149,
+      "fixable_single_change": 0.9971419498253413,
+      "features": [
+        {
+          "feature": "Inflight wifi service",
+          "flip_rate": 0.9418863131152747,
+          "best_fix_share": 0.34137821530644646,
+          "avg_uplift": 0.8381567730279823,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Online boarding",
+          "flip_rate": 0.8831375039695142,
+          "best_fix_share": 0.28771038424896794,
+          "avg_uplift": 0.7525023833373247,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Checkin service",
+          "flip_rate": 0.704668148618609,
+          "best_fix_share": 0.13813909177516673,
+          "avg_uplift": 0.6096026165001185,
+          "median_increase": 3.0
+        },
+        {
+          "feature": "Baggage handling",
+          "flip_rate": 0.6538583677357891,
+          "best_fix_share": 0.11273420133375675,
+          "avg_uplift": 0.5574886153919492,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Inflight service",
+          "flip_rate": 0.5547792950142902,
+          "best_fix_share": 0.05398539218799619,
+          "avg_uplift": 0.4689256285778529,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Seat comfort",
+          "flip_rate": 0.5296919657033979,
+          "best_fix_share": 0.03524928548745634,
+          "avg_uplift": 0.45505386499339456,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Cleanliness",
+          "flip_rate": 0.45665290568434425,
+          "best_fix_share": 0.020641473483645603,
+          "avg_uplift": 0.39261266782601,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "On-board service",
+          "flip_rate": 0.15878056525881232,
+          "best_fix_share": 0.0031756113051762463,
+          "avg_uplift": 0.16789554504899928,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Leg room service",
+          "flip_rate": 0.02921562400762147,
+          "best_fix_share": 0.000952683391552874,
+          "avg_uplift": 0.03667308903407211,
+          "median_increase": 1.0
+        },
+        {
+          "feature": "Inflight entertainment",
+          "flip_rate": 0.027945379485550967,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.049421287136901845,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Flight delays",
+          "flip_rate": 0.021594156875198476,
+          "best_fix_share": 0.0022229279136233727,
+          "avg_uplift": 0.027988811515837694,
+          "median_increase": 1.0
+        },
+        {
+          "feature": "Gate location",
+          "flip_rate": 0.018100984439504603,
+          "best_fix_share": 0.0,
+          "avg_uplift": -0.004513789522269161,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Ease of Online booking",
+          "flip_rate": 0.007939028262940616,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.011810979451381867,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Departure/Arrival time convenient",
+          "flip_rate": 0.006351222610352493,
+          "best_fix_share": 0.0006351222610352493,
+          "avg_uplift": 0.005489456975138414,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Food and drink",
+          "flip_rate": 0.0025404890441409972,
+          "best_fix_share": 0.00031756113051762465,
+          "avg_uplift": 0.0023780920757370066,
+          "median_increase": 1.0
+        }
+      ]
+    },
+    {
+      "group": "Business travel \u00b7 disloyal Customer",
+      "dissatisfied": 2872,
+      "fixable_single_change": 0.9979108635097493,
+      "features": [
+        {
+          "feature": "Inflight wifi service",
+          "flip_rate": 0.9979108635097493,
+          "best_fix_share": 0.9933844011142061,
+          "avg_uplift": 0.9229255803391933,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Online boarding",
+          "flip_rate": 0.045612813370473536,
+          "best_fix_share": 0.003481894150417827,
+          "avg_uplift": 0.06929917319151951,
+          "median_increase": 1.0
+        },
+        {
+          "feature": "Baggage handling",
+          "flip_rate": 0.041434540389972144,
+          "best_fix_share": 0.0006963788300835655,
+          "avg_uplift": 0.03266821737565833,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Checkin service",
+          "flip_rate": 0.029944289693593314,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.02240248459271154,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Inflight service",
+          "flip_rate": 0.029596100278551533,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.028395782350247065,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "On-board service",
+          "flip_rate": 0.022284122562674095,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.018974230128132076,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Cleanliness",
+          "flip_rate": 0.016016713091922007,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.012913276512810032,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Gate location",
+          "flip_rate": 0.012186629526462395,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.002372977814904887,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Seat comfort",
+          "flip_rate": 0.011838440111420613,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.010148039173510363,
+          "median_increase": 1.5
+        },
+        {
+          "feature": "Flight delays",
+          "flip_rate": 0.008704735376044569,
+          "best_fix_share": 0.00034818941504178273,
+          "avg_uplift": 0.007909446907735299,
+          "median_increase": 1.0
+        },
+        {
+          "feature": "Leg room service",
+          "flip_rate": 0.006963788300835654,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.0033404909604106206,
+          "median_increase": 1.5
+        },
+        {
+          "feature": "Inflight entertainment",
+          "flip_rate": 0.006267409470752089,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.0030252668691842567,
+          "median_increase": 1.5
+        },
+        {
+          "feature": "Departure/Arrival time convenient",
+          "flip_rate": 0.00383008356545961,
+          "best_fix_share": 0.0,
+          "avg_uplift": -0.0015243260030379689,
+          "median_increase": 1.0
+        },
+        {
+          "feature": "Food and drink",
+          "flip_rate": 0.0020891364902506965,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.0011845512926821498,
+          "median_increase": 1.5
+        },
+        {
+          "feature": "Ease of Online booking",
+          "flip_rate": 0.0017409470752089136,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.001604608609880389,
+          "median_increase": 1.0
+        }
+      ]
+    },
+    {
+      "group": "Personal Travel \u00b7 Loyal Customer",
+      "dissatisfied": 5953,
+      "fixable_single_change": 0.9979842096421973,
+      "features": [
+        {
+          "feature": "Inflight wifi service",
+          "flip_rate": 0.9979842096421973,
+          "best_fix_share": 0.9979842096421973,
+          "avg_uplift": 0.9340142626275336,
+          "median_increase": 3.0
+        },
+        {
+          "feature": "Seat comfort",
+          "flip_rate": 0.00352763312615488,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.0035903364267233988,
+          "median_increase": 3.0
+        },
+        {
+          "feature": "Inflight entertainment",
+          "flip_rate": 0.0021837728876196874,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.00094439697896662,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Gate location",
+          "flip_rate": 0.0016798252981689904,
+          "best_fix_share": 0.0,
+          "avg_uplift": -0.002819382967807539,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Checkin service",
+          "flip_rate": 0.0015118427683520914,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.0022296659350217072,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Cleanliness",
+          "flip_rate": 0.0015118427683520914,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.0017602787228029907,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "On-board service",
+          "flip_rate": 0.0013438602385351924,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.0011333468150655315,
+          "median_increase": 2.5
+        },
+        {
+          "feature": "Inflight service",
+          "flip_rate": 0.0011758777087182933,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.0019286199460694378,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Flight delays",
+          "flip_rate": 0.0010078951789013943,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.014418299491756189,
+          "median_increase": 1.0
+        },
+        {
+          "feature": "Online boarding",
+          "flip_rate": 0.0010078951789013943,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.0031433229546363145,
+          "median_increase": 1.0
+        },
+        {
+          "feature": "Leg room service",
+          "flip_rate": 0.0010078951789013943,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.0013372296804727859,
+          "median_increase": 1.5
+        },
+        {
+          "feature": "Ease of Online booking",
+          "flip_rate": 0.0010078951789013943,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.0011260942786516272,
+          "median_increase": 1.0
+        },
+        {
+          "feature": "Departure/Arrival time convenient",
+          "flip_rate": 0.0010078951789013943,
+          "best_fix_share": 0.0,
+          "avg_uplift": -0.004639862504501308,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Baggage handling",
+          "flip_rate": 0.0006719301192675962,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.0005671623111396772,
+          "median_increase": 1.0
+        },
+        {
+          "feature": "Food and drink",
+          "flip_rate": 0.0003359650596337981,
+          "best_fix_share": 0.0,
+          "avg_uplift": -0.00025860865356171675,
+          "median_increase": 2.0
+        }
+      ]
+    },
+    {
+      "group": "Personal Travel \u00b7 disloyal Customer",
+      "dissatisfied": 30,
+      "fixable_single_change": 1.0,
+      "features": [
+        {
+          "feature": "Inflight wifi service",
+          "flip_rate": 1.0,
+          "best_fix_share": 1.0,
+          "avg_uplift": 0.9235833000623808,
+          "median_increase": 2.0
+        },
+        {
+          "feature": "Baggage handling",
+          "flip_rate": 0.0,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.01649516849994992,
+          "median_increase": null
+        },
+        {
+          "feature": "Seat comfort",
+          "flip_rate": 0.0,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.008638016514970233,
+          "median_increase": null
+        },
+        {
+          "feature": "Leg room service",
+          "flip_rate": 0.0,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.00663523507081858,
+          "median_increase": null
+        },
+        {
+          "feature": "Cleanliness",
+          "flip_rate": 0.0,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.005746411713383802,
+          "median_increase": null
+        },
+        {
+          "feature": "On-board service",
+          "flip_rate": 0.0,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.004996021272175389,
+          "median_increase": null
+        },
+        {
+          "feature": "Online boarding",
+          "flip_rate": 0.0,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.004478264682886204,
+          "median_increase": null
+        },
+        {
+          "feature": "Checkin service",
+          "flip_rate": 0.0,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.004177388189899341,
+          "median_increase": null
+        },
+        {
+          "feature": "Inflight service",
+          "flip_rate": 0.0,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.0031579253545178515,
+          "median_increase": null
+        },
+        {
+          "feature": "Inflight entertainment",
+          "flip_rate": 0.0,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.003105319768729916,
+          "median_increase": null
+        },
+        {
+          "feature": "Flight delays",
+          "flip_rate": 0.0,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.0027073283552090867,
+          "median_increase": null
+        },
+        {
+          "feature": "Food and drink",
+          "flip_rate": 0.0,
+          "best_fix_share": 0.0,
+          "avg_uplift": 0.0022254210823587587,
+          "median_increase": null
+        },
+        {
+          "feature": "Ease of Online booking",
+          "flip_rate": 0.0,
+          "best_fix_share": 0.0,
+          "avg_uplift": -0.0018742251704235381,
+          "median_increase": null
+        },
+        {
+          "feature": "Departure/Arrival time convenient",
+          "flip_rate": 0.0,
+          "best_fix_share": 0.0,
+          "avg_uplift": -0.002803803010056661,
+          "median_increase": null
+        },
+        {
+          "feature": "Gate location",
+          "flip_rate": 0.0,
+          "best_fix_share": 0.0,
+          "avg_uplift": -0.004751091540318919,
+          "median_increase": null
+        }
+      ]
+    }
+  ]
+}
